@@ -1,0 +1,21 @@
+:root{--c:#7a1f3d;--a:#f2b138;--ink:#211b24;--bg:#fbfafb;--line:#e6e1e8}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:.4em 0}
+main{max-width:980px;margin:auto;padding:16px 16px 90px}img{max-width:100%}
+button,.btn{font:600 15px Figtree,sans-serif;border:0;border-radius:10px;padding:10px 16px;background:var(--c);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.5}
+input,textarea,select{font:inherit;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+input[type=checkbox]{width:auto}input[type=color]{height:42px;padding:2px}label{display:block;margin:8px 0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0}nav button{white-space:nowrap}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;color:var(--ink);padding:0}
+.card img{width:100%;height:170px;object-fit:cover;display:block}.card div{padding:12px}
+.hero{background:var(--c) center/cover;color:#fff;border-radius:20px;padding:56px 20px 20px;text-shadow:0 1px 8px #0009}.hero img{height:64px;border-radius:12px}
+.bar{position:fixed;bottom:12px;left:12px;right:12px;max-width:948px;margin:auto;padding:16px;box-shadow:0 6px 24px #0004}
+dialog{width:min(560px,94vw);max-height:90vh;border:0;border-radius:18px;padding:18px}dialog::backdrop{background:#0008}
+model-viewer{width:100%;height:55vh;background:#f1eef3;border-radius:12px}
+.ar{background:var(--a);color:#211b24;font-size:17px;width:100%}
+.err{color:#b00020}.muted{opacity:.65}s{opacity:.5}
+.qr{text-align:center;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;break-inside:avoid}
+@media print{body *{visibility:hidden}#qrs,#qrs *{visibility:visible}#qrs{position:absolute;top:0;left:0;width:100%}#qrs button{display:none}}

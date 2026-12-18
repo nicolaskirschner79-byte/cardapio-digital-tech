@@ -1,0 +1,9 @@
+{
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node tests/app.test.mjs",
+    "vendor": "esbuild tests/vendor-supabase.src.js --bundle --minify --format=esm --outfile=js/vendor/supabase.js && esbuild tests/vendor-qrcode.src.js --bundle --minify --format=esm --outfile=js/vendor/qrcode.js"
+  },
+  "devDependencies": { "jsdom": "24.1.2", "esbuild": "0.25.0", "@supabase/supabase-js": "2.45.4", "qrcode": "1.5.3" }
+}
