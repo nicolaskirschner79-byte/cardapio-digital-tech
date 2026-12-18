@@ -118,3 +118,31 @@ values ('media', 'media', true, 15728640, array['image/jpeg','image/png','image/
 create policy media_own on storage.objects for all to authenticated
   using (bucket_id = 'media' and (storage.foldername(objects.name))[1] in (select id::text from public.restaurants where owner_id = (select auth.uid())))
   with check (bucket_id = 'media' and (storage.foldername(objects.name))[1] in (select id::text from public.restaurants where owner_id = (select auth.uid())));
+
+
+-- Realtime via Postgres Changes (evita depender de broadcast por trigger).
+drop trigger if exists n on public.restaurants;
+drop trigger if exists n on public.categories;
+drop trigger if exists n on public.products;
+
+do $$
+declare t text;
+begin
+  foreach t in array array['restaurants','categories','products','orders'] loop
+    if not exists (
+      select 1 from pg_publication_tables
+      where pubname = 'supabase_realtime'
+        and schemaname = 'public'
+        and tablename = t
+    ) then
+      execute format('alter publication supabase_realtime add table public.%I', t);
+    end if;
+  end loop;
+end $$;
+
+-- RPCs públicos necessários ao cardápio; não ficam executáveis via PUBLIC
+-- nem por usuários autenticados sem necessidade.
+revoke all on function public.get_menu(text, uuid) from public, authenticated;
+revoke all on function public.create_order(text, uuid, jsonb, text, uuid) from public, authenticated;
+grant execute on function public.get_menu(text, uuid) to anon;
+grant execute on function public.create_order(text, uuid, jsonb, text, uuid) to anon;

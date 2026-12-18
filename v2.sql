@@ -62,3 +62,11 @@ begin
   if o.id is null then select * into o from public.orders where restaurant_id = r.id and request_id = p_request; end if;
   return to_jsonb(o);
 end $$;
+
+
+-- Somente o cliente público precisa registrar visualizações e adições à sacola.
+revoke all on function public.track(text, uuid, text) from public, authenticated;
+grant execute on function public.track(text, uuid, text) to anon;
+-- Mantém create_order acessível ao cliente público e bloqueado para PUBLIC/authenticated.
+revoke all on function public.create_order(text, uuid, jsonb, text, uuid) from public, authenticated;
+grant execute on function public.create_order(text, uuid, jsonb, text, uuid) to anon;
