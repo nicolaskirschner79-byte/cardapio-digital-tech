@@ -33,8 +33,14 @@ export async function menu(root, sb, slug, token) {
     $('input', root).oninput = e => { term = e.target.value; list(); };
     on(root, '[data-cat]', b => { cat = b.dataset.cat; root.querySelectorAll('[data-cat]').forEach(x => x.className = x === b ? '' : 'alt'); list(); });
     list(); bar();
-    if (!channel && sb.channel) channel = sb.channel('menu:' + r.id)
-      .on('broadcast', { event: 'changed' }, () => { clearTimeout(timer); timer = setTimeout(load, 400); }).subscribe();
+    if (!channel && sb.channel) {
+      const refresh = () => { clearTimeout(timer); timer = setTimeout(load, 350); };
+      channel = sb.channel('menu:' + r.id)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'restaurants', filter: 'id=eq.' + r.id }, refresh)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'categories', filter: 'restaurant_id=eq.' + r.id }, refresh)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'products', filter: 'restaurant_id=eq.' + r.id }, refresh)
+        .subscribe();
+    }
   }
   function list() {
     const items = data.products.filter(p => (!cat || p.category_id === cat) && `${p.name} ${p.description}`.toLowerCase().includes(term.toLowerCase()));

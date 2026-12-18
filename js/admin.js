@@ -164,7 +164,7 @@ export async function admin(root, sb) {
         const { error } = await sb.from('restaurants').insert(v); if (error) throw error; start();
       });
     }
-    if (!live) live = sb.channel('orders').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, () => { if (tab === 'Pedidos' || tab === 'Visão geral') render(); }).subscribe();
+    if (!live) live = sb.channel('orders').on('postgres_changes', { event: '*', schema: 'public', table: 'orders', filter: 'restaurant_id=eq.' + rest.id }, () => { if (tab === 'Pedidos' || tab === 'Visão geral') render(); }).subscribe();
     render();
   }
   let recovering = false;
